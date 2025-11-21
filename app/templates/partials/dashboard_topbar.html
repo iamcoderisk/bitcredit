@@ -1,0 +1,28 @@
+<header class="dashboard-topbar">
+    <button class="mobile-sidebar-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <div class="topbar-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search...">
+    </div>
+    
+    <div class="topbar-actions">
+        <div class="topbar-icon">
+            <i class="fas fa-envelope"></i>
+        </div>
+        <div class="topbar-icon">
+            <i class="fas fa-bell"></i>
+        </div>
+        <div class="user-menu">
+            <div class="user-avatar">
+                {{ current_user.first_name[0] }}{{ current_user.last_name[0] }}
+            </div>
+            <div class="user-info">
+                <h4>{{ current_user.full_name }}</h4>
+                <p>{{ current_user.email }}</p>
+            </div>
+        </div>
+    </div>
+</header>

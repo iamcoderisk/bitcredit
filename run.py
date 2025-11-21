@@ -1,48 +1,28 @@
+#!/usr/bin/env python3
 import os
 from app import create_app, db
-from app.models import User, Loan, Payment, Document, CryptoWallet, Transaction
-from flask_migrate import upgrade
+from app.models.models import User, Loan, Transaction, Notification, ActivityLog
+from flask_migrate import Migrate
 
-# Create Flask application
-app = create_app(os.getenv('FLASK_ENV') or 'development')
+# Create the Flask application
+app = create_app(os.getenv('FLASK_ENV', 'production'))
+migrate = Migrate(app, db)
 
-# Shell context for flask shell
+# Shell context for flask shell command
 @app.shell_context_processor
 def make_shell_context():
     return {
         'db': db,
         'User': User,
         'Loan': Loan,
-        'Payment': Payment,
-        'Document': Document,
-        'CryptoWallet': CryptoWallet,
-        'Transaction': Transaction
+        'Transaction': Transaction,
+        'Notification': Notification,
+        'ActivityLog': ActivityLog
     }
 
-# CLI commands
-@app.cli.command()
-def init_db():
-    """Initialize the database."""
+# Create database tables if they don't exist
+with app.app_context():
     db.create_all()
-    print('Database initialized!')
-
-@app.cli.command()
-def seed_db():
-    """Seed the database with sample data."""
-    # Create a test user
-    if not User.query.filter_by(email='test@bitcredit.africa').first():
-        user = User(
-            email='test@bitcredit.africa',
-            first_name='Test',
-            last_name='User',
-            phone='+234 800 000 0000',
-            country='NG',
-            email_verified=True
-        )
-        user.set_password('password123')
-        db.session.add(user)
-        db.session.commit()
-        print('Test user created: test@bitcredit.africa / password123')
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=app.config['DEBUG'])

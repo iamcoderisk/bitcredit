@@ -1,123 +1,337 @@
-{% extends "dashboard/base_dashboard.html" %}
-
-{% block dashboard_title %}Dashboard Overview{% endblock %}
-
-{% block dashboard_content %}
-<div class="stats-grid">
-    <div class="stat-card">
-        <div class="stat-icon"><i class="fas fa-coins"></i></div>
-        <div class="stat-info">
-            <h3>{{ stats.total_loans }}</h3>
-            <p>Total Loans</p>
-        </div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
-        <div class="stat-info">
-            <h3>{{ stats.active_loans }}</h3>
-            <p>Active Loans</p>
-        </div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-icon"><i class="fas fa-clock"></i></div>
-        <div class="stat-info">
-            <h3>{{ stats.pending_loans }}</h3>
-            <p>Pending Loans</p>
-        </div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-icon"><i class="fas fa-trophy"></i></div>
-        <div class="stat-info">
-            <h3>{{ stats.completed_loans }}</h3>
-            <p>Completed Loans</p>
-        </div>
-    </div>
-</div>
-
-<div class="dashboard-card">
-    <h2>Financial Overview</h2>
-    <div class="stats-grid">
-        <div class="stat-info">
-            <p>Total Borrowed</p>
-            <h3>{{ stats.total_borrowed|currency }}</h3>
-        </div>
-        <div class="stat-info">
-            <p>Total Repaid</p>
-            <h3>{{ stats.total_repaid|currency }}</h3>
-        </div>
-        <div class="stat-info">
-            <p>Outstanding Balance</p>
-            <h3>{{ stats.outstanding|currency }}</h3>
-        </div>
-    </div>
-</div>
-
-<div class="dashboard-card">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-        <h2 style="margin: 0;">Recent Loans</h2>
-        <a href="{{ url_for('dashboard.loans') }}" class="btn-primary">View All</a>
-    </div>
-    {% if loans %}
-    <table class="data-table">
-        <thead>
-            <tr>
-                <th>Loan Number</th>
-                <th>Amount</th>
-                <th>Monthly Payment</th>
-                <th>Status</th>
-                <th>Date</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for loan in loans %}
-            <tr>
-                <td><strong>{{ loan.loan_number }}</strong></td>
-                <td>{{ loan.amount|currency }}</td>
-                <td>{{ loan.monthly_payment|currency }}</td>
-                <td><span class="badge badge-{{ loan.status }}">{{ loan.status|title }}</span></td>
-                <td>{{ loan.created_at|datetime('%b %d, %Y') }}</td>
-                <td>
-                    <a href="{{ url_for('dashboard.loan_detail', loan_id=loan.id) }}" class="btn-secondary" style="padding: 6px 12px; font-size: 13px;">
-                        <i class="fas fa-eye"></i> View
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Dashboard - BitCredit Africa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="{{ url_for('main.index') }}" class="sidebar-logo">
+                    <div class="logo-icon">
+                        <span class="check-icon">✓</span>
+                    </div>
+                    <span>bitcredit</span>
+                </a>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <div class="menu-section">
+                    <h6 class="menu-title">Main Menu</h6>
+                    <a href="{{ url_for('dashboard.index') }}" class="menu-item active">
+                        <i class="fas fa-th-large"></i>
+                        <span>Dashboard</span>
                     </a>
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-    {% else %}
-    <p class="no-data">
-        No loans yet. <a href="{{ url_for('dashboard.new_loan') }}" class="btn-primary">Apply for your first loan</a>
-    </p>
-    {% endif %}
-</div>
-
-{% if transactions %}
-<div class="dashboard-card">
-    <h2>Recent Transactions</h2>
-    <table class="data-table">
-        <thead>
-            <tr>
-                <th>Transaction ID</th>
-                <th>Type</th>
-                <th>Amount</th>
-                <th>Status</th>
-                <th>Date</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for transaction in transactions %}
-            <tr>
-                <td><strong>{{ transaction.transaction_id }}</strong></td>
-                <td>{{ transaction.transaction_type|replace('_', ' ')|title }}</td>
-                <td>{{ transaction.amount|currency }}</td>
-                <td><span class="badge badge-{{ transaction.status }}">{{ transaction.status|title }}</span></td>
-                <td>{{ transaction.created_at|datetime('%b %d, %Y %H:%M') }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</div>
-{% endif %}
-{% endblock %}
+                    <a href="{{ url_for('dashboard.loans') }}" class="menu-item">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <span>My Loans</span>
+                        {% if active_loans|length > 0 %}
+                        <span class="badge">{{ active_loans|length }}</span>
+                        {% endif %}
+                    </a>
+                    <a href="{{ url_for('dashboard.apply_loan') }}" class="menu-item">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Apply for Loan</span>
+                    </a>
+                    <a href="{{ url_for('dashboard.transactions') }}" class="menu-item">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Transactions</span>
+                    </a>
+                    <a href="{{ url_for('dashboard.withdrawal') }}" class="menu-item">
+                        <i class="fas fa-wallet"></i>
+                        <span>Withdrawal</span>
+                    </a>
+                </div>
+                
+                <div class="menu-section">
+                    <h6 class="menu-title">Account</h6>
+                    <a href="{{ url_for('dashboard.notifications') }}" class="menu-item">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                        {% if unread_notifications > 0 %}
+                        <span class="badge">{{ unread_notifications }}</span>
+                        {% endif %}
+                    </a>
+                    <a href="{{ url_for('dashboard.settings') }}" class="menu-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+                
+                <div class="menu-section">
+                    <h6 class="menu-title">General</h6>
+                    <a href="{{ url_for('auth.logout') }}" class="menu-item">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Topbar -->
+            <header class="dashboard-topbar">
+                <button class="mobile-sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <div class="topbar-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search loans, transactions...">
+                </div>
+                
+                <div class="topbar-actions">
+                    <div class="topbar-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="topbar-icon">
+                        <i class="fas fa-bell"></i>
+                        {% if unread_notifications > 0 %}
+                        <span class="badge">{{ unread_notifications }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="user-menu">
+                        <div class="user-avatar">
+                            {{ current_user.first_name[0] }}{{ current_user.last_name[0] }}
+                        </div>
+                        <div class="user-info">
+                            <h4>{{ current_user.full_name }}</h4>
+                            <p>{{ current_user.email }}</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">Welcome back, {{ current_user.first_name }}! 👋</h1>
+                    <p class="page-subtitle">Here's what's happening with your loans today</p>
+                </div>
+                
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <div class="stat-header">
+                            <div class="stat-info">
+                                <p class="stat-label">Available Balance</p>
+                                <h2 class="stat-value">${{ "%.2f"|format(available_balance) }}</h2>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                        </div>
+                        <div class="stat-footer">
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> Ready to withdraw
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-info">
+                                <p class="stat-label">Total Borrowed</p>
+                                <h2 class="stat-value">${{ "%.2f"|format(total_borrowed) }}</h2>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-hand-holding-usd"></i>
+                            </div>
+                        </div>
+                        <div class="stat-footer">
+                            <span class="stat-change">Across {{ loans|length }} loans</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-info">
+                                <p class="stat-label">Outstanding Balance</p>
+                                <h2 class="stat-value">${{ "%.2f"|format(total_outstanding) }}</h2>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="stat-footer">
+                            <span class="stat-change">From {{ active_loans|length }} active loans</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-info">
+                                <p class="stat-label">Next Payment Due</p>
+                                <h2 class="stat-value">
+                                    {% if next_payment %}
+                                    ${{ "%.2f"|format(next_payment_amount) }}
+                                    {% else %}
+                                    $0.00
+                                    {% endif %}
+                                </h2>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                        </div>
+                        <div class="stat-footer">
+                            {% if next_payment %}
+                            <span class="stat-change">Due: {{ next_payment.strftime('%b %d, %Y') }}</span>
+                            {% else %}
+                            <span class="stat-change">No payments due</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Chart Card -->
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Transaction Analytics</h3>
+                            <div class="card-actions">
+                                <button class="btn-filter active">6M</button>
+                                <button class="btn-filter">1Y</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="transactionChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Activity Card -->
+                    <div class="activity-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Activity</h3>
+                            <a href="{{ url_for('dashboard.transactions') }}" style="font-size: 13px; color: var(--primary-blue);">View All</a>
+                        </div>
+                        <div class="activity-list">
+                            {% if recent_transactions %}
+                                {% for transaction in recent_transactions[:5] %}
+                                <div class="activity-item">
+                                    <div class="activity-icon {{ 'income' if transaction.transaction_type == 'disbursement' else 'expense' if transaction.transaction_type == 'payment' else 'neutral' }}">
+                                        <i class="fas fa-{{ 'arrow-down' if transaction.transaction_type == 'disbursement' else 'arrow-up' if transaction.transaction_type == 'payment' else 'exchange-alt' }}"></i>
+                                    </div>
+                                    <div class="activity-info">
+                                        <p class="activity-title">{{ transaction.transaction_type.title() }}</p>
+                                        <p class="activity-time">{{ transaction.created_at.strftime('%b %d, %Y') }}</p>
+                                    </div>
+                                    <p class="activity-amount {{ 'income' if transaction.transaction_type == 'disbursement' else 'expense' }}">
+                                        {{ '+' if transaction.transaction_type == 'disbursement' else '-' }}${{ "%.2f"|format(transaction.amount) }}
+                                    </p>
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="empty-state">
+                                    <div class="empty-state-icon">
+                                        <i class="fas fa-inbox"></i>
+                                    </div>
+                                    <p class="empty-state-title">No transactions yet</p>
+                                    <p class="empty-state-description">Your transaction history will appear here</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Active Loans Section -->
+                <div class="chart-card" style="margin-top: 30px;">
+                    <div class="card-header">
+                        <h3 class="card-title">Active Loans</h3>
+                        <a href="{{ url_for('dashboard.apply_loan') }}" class="btn-primary" style="padding: 10px 20px; font-size: 14px;">
+                            <i class="fas fa-plus"></i> Apply for New Loan
+                        </a>
+                    </div>
+                    
+                    {% if active_loans %}
+                    <div class="loans-grid" style="margin-top: 20px;">
+                        {% for loan in active_loans[:3] %}
+                        <div class="loan-card">
+                            <div class="loan-header">
+                                <div>
+                                    <p class="loan-number">{{ loan.loan_number }}</p>
+                                    <h3 class="loan-amount">${{ "%.2f"|format(loan.amount) }}</h3>
+                                </div>
+                                <span class="loan-status {{ loan.status }}">{{ loan.status.title() }}</span>
+                            </div>
+                            
+                            <div class="loan-details">
+                                <div class="loan-detail">
+                                    <span class="loan-detail-label">Monthly Payment</span>
+                                    <span class="loan-detail-value">${{ "%.2f"|format(loan.monthly_payment) }}</span>
+                                </div>
+                                <div class="loan-detail">
+                                    <span class="loan-detail-label">Interest Rate</span>
+                                    <span class="loan-detail-value">{{ loan.interest_rate }}%</span>
+                                </div>
+                                <div class="loan-detail">
+                                    <span class="loan-detail-label">Collateral</span>
+                                    <span class="loan-detail-value">{{ loan.collateral_amount }} {{ loan.collateral_type }}</span>
+                                </div>
+                                <div class="loan-detail">
+                                    <span class="loan-detail-label">Next Payment</span>
+                                    <span class="loan-detail-value">
+                                        {% if loan.next_payment_date %}
+                                        {{ loan.next_payment_date.strftime('%b %d') }}
+                                        {% else %}
+                                        N/A
+                                        {% endif %}
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="loan-progress">
+                                <div class="progress-header">
+                                    <span class="progress-label">Repayment Progress</span>
+                                    <span class="progress-value">{{ "%.1f"|format(loan.progress_percentage) }}%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" style="width: {{ loan.progress_percentage }}%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="loan-actions">
+                                <a href="{{ url_for('dashboard.loan_detail', loan_id=loan.id) }}" class="btn-loan-action btn-view-loan">
+                                    <i class="fas fa-eye"></i> View Details
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="empty-state">
+                        <div class="empty-state-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h3 class="empty-state-title">No Active Loans</h3>
+                        <p class="empty-state-description">Apply for your first crypto-backed loan today</p>
+                        <a href="{{ url_for('dashboard.apply_loan') }}" class="btn-primary btn-lg">
+                            <i class="fas fa-plus-circle"></i> Apply Now
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Hidden data for charts -->
+    <script id="monthlyData" type="application/json">
+    {{ monthly_data|tojson|safe }}
+    </script>
+    
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

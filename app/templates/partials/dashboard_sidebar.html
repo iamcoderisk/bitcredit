@@ -1,0 +1,56 @@
+<aside class="dashboard-sidebar">
+    <div class="sidebar-header">
+        <a href="{{ url_for('main.index') }}" class="sidebar-logo">
+            <div class="logo-icon">
+                <span class="check-icon">✓</span>
+            </div>
+            <span>bitcredit</span>
+        </a>
+    </div>
+    
+    <nav class="sidebar-menu">
+        <div class="menu-section">
+            <h6 class="menu-title">Main Menu</h6>
+            <a href="{{ url_for('dashboard.index') }}" class="menu-item {% if request.endpoint == 'dashboard.index' %}active{% endif %}">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="{{ url_for('dashboard.loans') }}" class="menu-item {% if 'loan' in request.endpoint %}active{% endif %}">
+                <i class="fas fa-hand-holding-usd"></i>
+                <span>My Loans</span>
+            </a>
+            <a href="{{ url_for('dashboard.apply_loan') }}" class="menu-item">
+                <i class="fas fa-plus-circle"></i>
+                <span>Apply for Loan</span>
+            </a>
+            <a href="{{ url_for('dashboard.transactions') }}" class="menu-item {% if request.endpoint == 'dashboard.transactions' %}active{% endif %}">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Transactions</span>
+            </a>
+            <a href="{{ url_for('dashboard.withdrawal') }}" class="menu-item {% if request.endpoint == 'dashboard.withdrawal' %}active{% endif %}">
+                <i class="fas fa-wallet"></i>
+                <span>Withdrawal</span>
+            </a>
+        </div>
+        
+        <div class="menu-section">
+            <h6 class="menu-title">Account</h6>
+            <a href="{{ url_for('dashboard.notifications') }}" class="menu-item {% if request.endpoint == 'dashboard.notifications' %}active{% endif %}">
+                <i class="fas fa-bell"></i>
+                <span>Notifications</span>
+            </a>
+            <a href="{{ url_for('dashboard.settings') }}" class="menu-item {% if request.endpoint == 'dashboard.settings' %}active{% endif %}">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </div>
+        
+        <div class="menu-section">
+            <h6 class="menu-title">General</h6>
+            <a href="{{ url_for('auth.logout') }}" class="menu-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </nav>
+</aside>

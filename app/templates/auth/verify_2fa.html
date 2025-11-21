@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify 2FA - BitCredit Africa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <section class="auth-page-section">
+        <div class="auth-page-container" style="max-width: 500px; margin: 0 auto;">
+            <div class="auth-form-side" style="width: 100%;">
+                <div class="auth-form-content">
+                    <div class="auth-header" style="text-align: center;">
+                        <i class="fas fa-shield-alt" style="font-size: 48px; color: var(--primary-blue); margin-bottom: 20px;"></i>
+                        <h1>Two-Factor Authentication</h1>
+                        <p>Enter the 6-digit code from your authenticator app</p>
+                    </div>
+                    
+                    <form class="auth-page-form" method="POST">
+                        <div class="form-group">
+                            <label>Verification Code</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-key"></i>
+                                <input type="text" name="token" placeholder="000000" maxlength="6" required autofocus style="text-align: center; font-size: 24px; letter-spacing: 5px;">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary btn-block btn-lg">
+                            <i class="fas fa-check-circle"></i> Verify & Login
+                        </button>
+                        
+                        <p class="form-footer">
+                            <a href="{{ url_for('auth.login') }}">Back to Login</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

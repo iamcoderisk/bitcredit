@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions - BitCredit Africa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    {% include 'partials/dashboard_sidebar.html' %}
+    <div class="dashboard-main">
+        {% include 'partials/dashboard_topbar.html' %}
+        <div class="dashboard-content">
+            <div class="page-header">
+                <h1 class="page-title">Transactions</h1>
+                <p class="page-subtitle">Your complete transaction history</p>
+            </div>
+            
+            {% if transactions %}
+            <div class="chart-card">
+                <div class="data-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for transaction in transactions %}
+                            <tr>
+                                <td><strong>{{ transaction.transaction_number }}</strong></td>
+                                <td>{{ transaction.created_at.strftime('%b %d, %Y %H:%M') }}</td>
+                                <td>{{ transaction.transaction_type.title() }}</td>
+                                <td><strong>${{ "%.2f"|format(transaction.amount) }}</strong></td>
+                                <td><span class="loan-status {{ transaction.status }}">{{ transaction.status.title() }}</span></td>
+                                <td>{{ transaction.description or '-' }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                {% if pagination.pages > 1 %}
+                <div class="pagination">
+                    {% if pagination.has_prev %}
+                    <a href="{{ url_for('dashboard.transactions', page=pagination.prev_num) }}">&laquo; Previous</a>
+                    {% endif %}
+                    
+                    {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+                        {% if page_num %}
+                            {% if page_num == pagination.page %}
+                            <span class="active">{{ page_num }}</span>
+                            {% else %}
+                            <a href="{{ url_for('dashboard.transactions', page=page_num) }}">{{ page_num }}</a>
+                            {% endif %}
+                        {% else %}
+                        <span>...</span>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if pagination.has_next %}
+                    <a href="{{ url_for('dashboard.transactions', page=pagination.next_num) }}">Next &raquo;</a>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <h3 class="empty-state-title">No Transactions Yet</h3>
+                <p class="empty-state-description">Your transaction history will appear here</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

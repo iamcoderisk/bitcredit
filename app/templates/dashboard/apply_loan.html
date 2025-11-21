@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Apply for Loan - BitCredit Africa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    {% include 'partials/dashboard_sidebar.html' %}
+    <div class="dashboard-main">
+        {% include 'partials/dashboard_topbar.html' %}
+        <div class="dashboard-content">
+            <div class="page-header">
+                <h1 class="page-title">Apply for Loan</h1>
+                <p class="page-subtitle">Get instant crypto-backed loans with competitive rates</p>
+            </div>
+            
+            <div class="form-section">
+                <form id="loanApplicationForm" action="{{ url_for('dashboard.apply_loan') }}" method="POST">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Loan Amount (USD)</label>
+                            <input type="number" name="amount" min="100" max="112500" step="100" required>
+                            <p class="form-help">Min: $100, Max: $112,500</p>
+                        </div>
+                        <div class="form-group">
+                            <label>Loan Duration (Months)</label>
+                            <select name="term_months" required>
+                                <option value="3">3 Months</option>
+                                <option value="6">6 Months</option>
+                                <option value="12" selected>12 Months</option>
+                                <option value="24">24 Months</option>
+                                <option value="36">36 Months</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Collateral Type</label>
+                            <select name="collateral_type" required>
+                                <option value="BTC">Bitcoin (BTC)</option>
+                                <option value="ETH">Ethereum (ETH)</option>
+                                <option value="USDT">Tether (USDT)</option>
+                                <option value="BNB">Binance Coin (BNB)</option>
+                                <option value="USDC">USD Coin (USDC)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Collateral Amount</label>
+                            <input type="number" name="collateral_amount" step="0.00000001" required>
+                            <p class="form-help">150% collateral required</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Loan Purpose</label>
+                        <textarea name="purpose" rows="4" placeholder="Tell us what you'll use this loan for..." required></textarea>
+                    </div>
+                    
+                    <div style="background: var(--light-bg); padding: 20px; border-radius: 12px; margin: 20px 0;">
+                        <h4 style="margin-bottom: 15px;">Loan Summary</h4>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                            <div>
+                                <p style="font-size: 13px; color: var(--text-gray);">Interest Rate</p>
+                                <p style="font-size: 18px; font-weight: 600;">7.0% per annum</p>
+                            </div>
+                            <div>
+                                <p style="font-size: 13px; color: var(--text-gray);">Processing Time</p>
+                                <p style="font-size: 18px; font-weight: 600;">Instant</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary btn-lg">
+                        <i class="fas fa-check-circle"></i> Submit Application
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

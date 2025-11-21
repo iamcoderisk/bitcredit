@@ -1,5 +1,3 @@
-from .user import User
-from .loan import Loan
-from .other_models import Payment, Document, CryptoWallet, Transaction
+from .models import User, Loan, Transaction, Notification, ActivityLog
 
-__all__ = ['User', 'Loan', 'Payment', 'Document', 'CryptoWallet', 'Transaction']
+__all__ = ['User', 'Loan', 'Transaction', 'Notification', 'ActivityLog']

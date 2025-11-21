@@ -1,15 +1,10 @@
-{% extends "base.html" %}
-
-{% block title %}Sign Up - BitCredit Africa{% endblock %}
-
-{% block content %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - BitCredit Africa | Crypto Loan Platform</title>
-    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="{{ url_for("static", filename="css/app.css") }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -17,7 +12,7 @@
     <nav class="navbar" id="navbar">
         <div class="container">
             <div class="nav-wrapper">
-                <a href="index.html" class="logo">
+                <a href="{{ url_for("main.index") }}" class="logo">
                     <div class="logo-icon">
                         <span class="check-icon">✓</span>
                     </div>
@@ -25,16 +20,16 @@
                 </a>
                 
                 <div class="nav-links" id="navLinks">
-                    <a href="index.html" class="nav-link">Home</a>
-                    <a href="index.html#how-it-works" class="nav-link">How It Works</a>
-                    <a href="index.html#about" class="nav-link">About Us</a>
-                    <a href="index.html#faq" class="nav-link">FAQ</a>
-                    <a href="index.html#contact" class="nav-link">Contact</a>
-                    <a href="index.html#help" class="nav-link">Help</a>
+                    <a href="{{ url_for("main.index") }}" class="nav-link">Home</a>
+                    <a href="{{ url_for("main.index") }}#how-it-works" class="nav-link">How It Works</a>
+                    <a href="{{ url_for("main.index") }}#about" class="nav-link">About Us</a>
+                    <a href="{{ url_for("main.index") }}#faq" class="nav-link">FAQ</a>
+                    <a href="{{ url_for("main.index") }}#contact" class="nav-link">Contact</a>
+                    <a href="{{ url_for("main.index") }}#help" class="nav-link">Help</a>
                 </div>
 
                 <div class="nav-buttons">
-                    <a href="signin.html" class="btn-secondary">Sign In</a>
+                    <a href="{{ url_for("auth.login") }}" class="btn-secondary">Sign In</a>
                 </div>
 
                 <button class="mobile-menu-toggle" id="mobileMenuToggle">
@@ -51,14 +46,14 @@
         <div class="mobile-menu-content">
             <button class="mobile-menu-close" id="mobileMenuClose">&times;</button>
             <div class="mobile-nav-links">
-                <a href="index.html" class="mobile-nav-link">Home</a>
-                <a href="index.html#how-it-works" class="mobile-nav-link">How It Works</a>
-                <a href="index.html#about" class="mobile-nav-link">About Us</a>
-                <a href="index.html#faq" class="mobile-nav-link">FAQ</a>
-                <a href="index.html#contact" class="mobile-nav-link">Contact</a>
-                <a href="index.html#help" class="mobile-nav-link">Help</a>
+                <a href="{{ url_for("main.index") }}" class="mobile-nav-link">Home</a>
+                <a href="{{ url_for("main.index") }}#how-it-works" class="mobile-nav-link">How It Works</a>
+                <a href="{{ url_for("main.index") }}#about" class="mobile-nav-link">About Us</a>
+                <a href="{{ url_for("main.index") }}#faq" class="mobile-nav-link">FAQ</a>
+                <a href="{{ url_for("main.index") }}#contact" class="mobile-nav-link">Contact</a>
+                <a href="{{ url_for("main.index") }}#help" class="mobile-nav-link">Help</a>
                 <div class="mobile-menu-buttons">
-                    <a href="signin.html" class="btn-secondary">Sign In</a>
+                    <a href="{{ url_for("auth.login") }}" class="btn-secondary">Sign In</a>
                 </div>
             </div>
         </div>
@@ -75,8 +70,7 @@
                         <p>Join thousands of users getting crypto loans across Africa</p>
                     </div>
 
-                    <form class="auth-page-form" method="POST">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/> id="signUpForm">
+                    <form class="auth-page-form" id="signUpForm">
                         <div class="form-row">
                             <div class="form-group">
                                 <label>First Name <span class="required">*</span></label>
@@ -189,7 +183,7 @@
                         </div>
 
                         <p class="form-footer">
-                            Already have an account? <a href="signin.html">Sign In</a>
+                            Already have an account? <a href="{{ url_for("auth.login") }}">Sign In</a>
                         </p>
                     </form>
                 </div>
@@ -298,7 +292,7 @@
         </div>
     </footer>
 
-    <script src="app.js"></script>
+    <script src="{{ url_for("static", filename="js/app.js") }}"></script>
     <script>
         // Password strength checker
         const passwordInput = document.getElementById('password');
@@ -381,11 +375,9 @@
 
             setTimeout(() => {
                 alert('Account created successfully! Please check your email to verify your account.');
-                window.location.href = 'signin.html';
+                window.location.href = '{{ url_for("auth.login") }}';
             }, 2000);
         });
     </script>
 </body>
 </html>
-
-{% endblock %}
