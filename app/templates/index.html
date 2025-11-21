@@ -1,0 +1,714 @@
+{% extends "base.html" %}
+
+{% block title %}Home - BitCredit Africa{% endblock %}
+
+{% block content %}
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <span class="check-icon">✓</span>
+                    </div>
+                    <span class="logo-text">bitcredit</span>
+                </div>
+                
+                <div class="nav-links" id="navLinks">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#how-it-works" class="nav-link">How It Works</a>
+                    <a href="#about" class="nav-link">About Us</a>
+                    <a href="#faq" class="nav-link">FAQ</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                    <a href="#help" class="nav-link">Help</a>
+                </div>
+
+                <div class="nav-buttons">
+                    <a href="signin.html" class="btn-secondary">Sign In</a>
+                    <a href="signup.html" class="btn-primary">Sign Up</a>
+                </div>
+
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-content">
+            <button class="mobile-menu-close" id="mobileMenuClose">&times;</button>
+            <div class="mobile-nav-links">
+                <a href="#home" class="mobile-nav-link">Home</a>
+                <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+                <a href="#about" class="mobile-nav-link">About Us</a>
+                <a href="#faq" class="mobile-nav-link">FAQ</a>
+                <a href="#contact" class="mobile-nav-link">Contact</a>
+                <a href="#help" class="mobile-nav-link">Help</a>
+                <div class="mobile-menu-buttons">
+                    <a href="signin.html" class="btn-secondary">Sign In</a>
+                    <a href="signup.html" class="btn-primary">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Crypto Loan System<br>
+                        From Up to <span class="highlight">$112,500</span>
+                    </h1>
+                    <p class="hero-description">
+                        Get instant crypto-backed loans with competitive rates. Secure, fast, and transparent lending powered by blockchain technology. Your digital assets, your financial freedom.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="signup.html" class="btn-primary btn-lg">
+                            <i class="fas fa-rocket"></i> Get Started
+                        </a>
+                        <button class="btn-secondary btn-lg" onclick="document.getElementById('how-it-works').scrollIntoView({behavior: 'smooth'})">
+                            <i class="fas fa-play-circle"></i> Learn More
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Quick & Easy</h4>
+                                <p>5 Min Processing</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>100% Secure</h4>
+                                <p>Bank Level Security</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="dashboard-preview">
+                        <div class="dashboard-card main-card">
+                            <div class="card-header">
+                                <div class="user-info">
+                                    <div class="user-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Welcome Back</h4>
+                                        <p>Manage Your Loans</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="balance-section">
+                                <p class="balance-label">Available Credit</p>
+                                <h2 class="balance-amount">$18,981.50</h2>
+                                <div class="crypto-badges">
+                                    <span class="badge">BTC</span>
+                                    <span class="badge">ETH</span>
+                                    <span class="badge">USDT</span>
+                                </div>
+                            </div>
+                            <div class="chart-area">
+                                <canvas id="miniChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="dashboard-card side-card">
+                            <div class="transactions-header">
+                                <h4>Recent Activity</h4>
+                                <i class="fas fa-ellipsis-h"></i>
+                            </div>
+                            <div class="transaction-item">
+                                <i class="fas fa-arrow-down income"></i>
+                                <div class="transaction-info">
+                                    <p>Loan Approved</p>
+                                    <span>Today</span>
+                                </div>
+                                <p class="transaction-amount income">+$5,000</p>
+                            </div>
+                            <div class="transaction-item">
+                                <i class="fas fa-arrow-up expense"></i>
+                                <div class="transaction-info">
+                                    <p>Monthly Payment</p>
+                                    <span>2 days ago</span>
+                                </div>
+                                <p class="transaction-amount expense">-$350</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-background">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose BitCredit?</h2>
+                <p class="section-subtitle">Experience the future of crypto lending with our innovative platform</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <h3>7% Commission</h3>
+                    <p>Industry-leading competitive rates with transparent pricing. No hidden fees, just straightforward lending.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Monthly Payments</h3>
+                    <p>Flexible payment schedules designed to fit your cash flow. Manage your finances with ease.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Secure Collateral</h3>
+                    <p>Your crypto assets are safely stored in multi-signature wallets with bank-grade security.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Instant Approval</h3>
+                    <p>Get approved in minutes. Our automated system processes applications 24/7.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Real-time Tracking</h3>
+                    <p>Monitor your loan status, payments, and collateral value in real-time through our dashboard.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Our dedicated support team is always available to assist you with any questions or concerns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Get your crypto loan in 4 simple steps</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Create Account</h3>
+                    <p>Sign up in minutes with your email. No lengthy paperwork or credit checks required.</p>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Deposit Collateral</h3>
+                    <p>Transfer your crypto assets to our secure multi-signature wallet as collateral.</p>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3>Get Approved</h3>
+                    <p>Receive instant approval and get your loan amount credited to your account.</p>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Receive Funds</h3>
+                    <p>Get your funds instantly and make convenient monthly payments with 7% interest.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loan Calculator -->
+    <section class="calculator-section">
+        <div class="container">
+            <div class="calculator-wrapper">
+                <div class="calculator-info">
+                    <h2>Calculate Your Loan</h2>
+                    <p>Use our smart calculator to estimate your monthly payments and see how much you can borrow against your crypto assets.</p>
+                    <div class="calculator-features">
+                        <div class="calc-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>No prepayment penalties</span>
+                        </div>
+                        <div class="calc-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Flexible loan terms</span>
+                        </div>
+                        <div class="calc-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Transparent pricing</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="calculator-card">
+                    <h3>Loan Calculator</h3>
+                    <div class="calculator-form">
+                        <div class="form-group">
+                            <label>Loan Amount</label>
+                            <input type="range" id="loanAmount" min="1000" max="112500" value="25000" step="500">
+                            <div class="input-value">$<span id="loanAmountValue">25,000</span></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Loan Duration (Months)</label>
+                            <input type="range" id="loanDuration" min="3" max="36" value="12" step="1">
+                            <div class="input-value"><span id="loanDurationValue">12</span> months</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Interest Rate</label>
+                            <div class="interest-rate">7% per annum</div>
+                        </div>
+                        <div class="calculation-results">
+                            <div class="result-item">
+                                <span>Monthly Payment</span>
+                                <h3 id="monthlyPayment">$2,161</h3>
+                            </div>
+                            <div class="result-item">
+                                <span>Total Interest</span>
+                                <h3 id="totalInterest">$932</h3>
+                            </div>
+                            <div class="result-item">
+                                <span>Total Amount</span>
+                                <h3 id="totalAmount">$25,932</h3>
+                            </div>
+                        </div>
+                        <a href="signup.html" class="btn-primary btn-block">
+                            Apply Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners-section">
+        <div class="container">
+            <h3>Trusted By Leading Crypto Platforms</h3>
+            <div class="partners-grid">
+                <div class="partner-logo">
+                    <i class="fab fa-bitcoin"></i>
+                    <span>Bitcoin</span>
+                </div>
+                <div class="partner-logo">
+                    <i class="fab fa-ethereum"></i>
+                    <span>Ethereum</span>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-coins"></i>
+                    <span>Binance</span>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-wallet"></i>
+                    <span>Coinbase</span>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Crypto.com</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What Our Users Say</h2>
+                <p class="section-subtitle">Join thousands of satisfied customers worldwide</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"BitCredit made it incredibly easy to get a loan using my Bitcoin. The process was seamless and the rates are unbeatable. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>John Kerry</h4>
+                            <p>Crypto Investor</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Finally, a platform that understands crypto holders' needs. The 7% rate is fantastic and the monthly payment option gives me flexibility."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Security was my main concern, but BitCredit's multi-signature wallet system gave me peace of mind. Professional service all around."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Tech Professional</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">About BitCredit</h2>
+                    <p>BitCredit is revolutionizing the crypto lending industry by providing secure, transparent, and accessible loans backed by digital assets. Our mission is to bridge traditional finance with the cryptocurrency ecosystem.</p>
+                    <p>Founded by blockchain enthusiasts and financial experts, we understand the unique needs of crypto holders who want to access liquidity without selling their digital assets. Our platform combines cutting-edge blockchain technology with traditional lending practices to offer the best of both worlds.</p>
+                    <div class="about-stats">
+                        <div class="stat-box">
+                            <h3>$50M+</h3>
+                            <p>Loans Processed</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>10K+</h3>
+                            <p>Happy Customers</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>99.9%</h3>
+                            <p>Uptime</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>24/7</h3>
+                            <p>Support</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="about-card">
+                        <div class="about-card-content">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Bank-Level Security</h3>
+                            <p>Your assets are protected with multi-signature wallets and enterprise-grade encryption</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Everything you need to know about BitCredit</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How does BitCredit work?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>BitCredit allows you to borrow cash by using your cryptocurrency as collateral. You deposit your crypto into our secure wallet, and we provide you with a loan based on the value of your collateral. You make monthly payments at a 7% annual interest rate, and once the loan is repaid, your crypto is returned to you.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What cryptocurrencies do you accept as collateral?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We currently accept Bitcoin (BTC), Ethereum (ETH), and major stablecoins like USDT and USDC. We're continuously adding support for more cryptocurrencies based on market demand and liquidity.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What is the loan-to-value (LTV) ratio?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our LTV ratio typically ranges from 50% to 70% depending on the cryptocurrency used as collateral. For example, if you deposit $10,000 worth of Bitcoin, you can borrow up to $7,000. This buffer protects both you and BitCredit from market volatility.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What happens if the value of my collateral drops?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>If your collateral value drops significantly and approaches the loan value, we'll send you a margin call notification. You'll have the option to either add more collateral or make a partial loan repayment to maintain a healthy LTV ratio. This protects your position from liquidation.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How long does it take to get approved?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our automated approval process typically takes just 5-10 minutes. Once you submit your application and deposit your collateral, our smart contracts verify everything instantly, and you can receive your funds immediately.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can I repay my loan early?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We don't charge any prepayment penalties. You can repay your loan in full at any time and get your collateral back immediately. You'll only pay interest for the time you actually used the loan.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Is my cryptocurrency safe with BitCredit?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely. We use multi-signature wallets, which means no single person has access to your funds. Your collateral is stored in cold storage with bank-grade security protocols. We also carry comprehensive insurance to protect against any unforeseen circumstances.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What are the fees?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>BitCredit charges a flat 7% annual interest rate with no hidden fees. There are no origination fees, no prepayment penalties, and no monthly service charges. The only cost is the 7% interest on your outstanding loan balance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">We'd love to hear from you. Send us a message!</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p>Have questions? Reach out to our team and we'll get back to you within 24 hours.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="24575154544b565064464d50475641404d500a4542564d4745">[email&#160;protected]</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Address</h4>
+                                <p>123 Crypto Street, Blockchain City, BC 12345</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" placeholder="How can we help?" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea rows="5" placeholder="Your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Section -->
+    <section id="help" class="help-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Help Center</h2>
+                <p class="section-subtitle">Find answers and get support</p>
+            </div>
+            <div class="help-grid">
+                <div class="help-card">
+                    <i class="fas fa-book"></i>
+                    <h3>Documentation</h3>
+                    <p>Comprehensive guides and tutorials to help you get started with BitCredit</p>
+                    <a href="#" class="help-link">Read Docs <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="help-card">
+                    <i class="fas fa-video"></i>
+                    <h3>Video Tutorials</h3>
+                    <p>Watch step-by-step video guides on how to use our platform effectively</p>
+                    <a href="#" class="help-link">Watch Videos <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="help-card">
+                    <i class="fas fa-comments"></i>
+                    <h3>Community Forum</h3>
+                    <p>Join our community and connect with other BitCredit users</p>
+                    <a href="#" class="help-link">Join Forum <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="help-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Live Chat</h3>
+                    <p>Chat with our support team in real-time for immediate assistance</p>
+                    <a href="#" class="help-link">Start Chat <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <span class="check-icon">✓</span>
+                        </div>
+                        <span class="logo-text">bitcredit</span>
+                    </div>
+                    <p>Empowering crypto holders with instant, secure loans. Your digital assets, your financial freedom.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press Kit</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">API Docs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Compliance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BitCredit. All rights reserved. Built with ❤️ for the crypto community.</p>
+                <div class="footer-badges">
+                    <span class="badge"><i class="fas fa-shield-alt"></i> SSL Secured</span>
+                    <span class="badge"><i class="fas fa-lock"></i> Encrypted</span>
+                    <span class="badge"><i class="fas fa-check-circle"></i> Verified</sp

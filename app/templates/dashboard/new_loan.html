@@ -1,0 +1,87 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block dashboard_title %}Apply for New Loan{% endblock %}
+{% block dashboard_content %}
+<div class="dashboard-card" style="max-width: 800px;">
+    <h2>Loan Application</h2>
+    <form method="POST" action="{{ url_for('dashboard.new_loan') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        
+        <div class="form-group">
+            <label>Loan Amount <span class="required">*</span></label>
+            <input type="number" name="amount" min="1000" max="112500" step="100" required placeholder="e.g., 10000" class="form-control">
+            <small>Min: $1,000 | Max: $112,500</small>
+        </div>
+        
+        <div class="form-group">
+            <label>Duration (Months) <span class="required">*</span></label>
+            <input type="number" name="duration" min="3" max="36" step="1" required placeholder="e.g., 12" class="form-control">
+            <small>Min: 3 months | Max: 36 months</small>
+        </div>
+        
+        <div class="form-group">
+            <label>Collateral Type <span class="required">*</span></label>
+            <select name="collateral_type" required class="form-control">
+                <option value="">Select Cryptocurrency</option>
+                <option value="BTC">Bitcoin (BTC)</option>
+                <option value="ETH">Ethereum (ETH)</option>
+                <option value="USDT">Tether (USDT)</option>
+                <option value="USDC">USD Coin (USDC)</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>Collateral Amount <span class="required">*</span></label>
+            <input type="number" name="collateral_amount" min="0" step="0.0001" required placeholder="e.g., 0.5" class="form-control">
+        </div>
+        
+        <div class="form-group">
+            <label>Purpose of Loan</label>
+            <textarea name="purpose" rows="4" class="form-control" placeholder="Tell us why you need this loan..."></textarea>
+        </div>
+        
+        <div style="background: #f8f9fc; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h3>Loan Summary</h3>
+            <p><strong>Interest Rate:</strong> 7% per annum</p>
+            <p><strong>Processing:</strong> Instant approval for eligible applications</p>
+            <p><strong>Payment:</strong> Monthly installments</p>
+        </div>
+        
+        <div class="form-checkbox">
+            <input type="checkbox" id="terms" required>
+            <label for="terms">I agree to the <a href="#">Terms and Conditions</a></label>
+        </div>
+        
+        <button type="submit" class="btn-primary btn-block btn-lg">
+            <i class="fas fa-paper-plane"></i> Submit Application
+        </button>
+    </form>
+</div>
+
+<style>
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e1e5eb;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-top: 8px;
+}
+.form-control:focus {
+    border-color: #1a5aff;
+    outline: none;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+.form-group small {
+    display: block;
+    color: #697386;
+    margin-top: 4px;
+}
+</style>
+{% endblock %}

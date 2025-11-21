@@ -1,0 +1,76 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block dashboard_title %}My Loans{% endblock %}
+{% block dashboard_content %}
+<div class="btn-group" style="margin-bottom: 20px;">
+    <a href="{{ url_for('dashboard.loans') }}" class="btn-primary {% if not current_status %}active{% endif %}">All Loans</a>
+    <a href="{{ url_for('dashboard.loans', status='pending') }}" class="btn-secondary {% if current_status == 'pending' %}active{% endif %}">Pending</a>
+    <a href="{{ url_for('dashboard.loans', status='active') }}" class="btn-secondary {% if current_status == 'active' %}active{% endif %}">Active</a>
+    <a href="{{ url_for('dashboard.loans', status='completed') }}" class="btn-secondary {% if current_status == 'completed' %}active{% endif %}">Completed</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-coins"></i></div>
+        <div class="stat-info">
+            <h3>{{ stats.total_loans }}</h3>
+            <p>Total Loans</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+        <div class="stat-info">
+            <h3>{{ stats.active_loans }}</h3>
+            <p>Active</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+        <div class="stat-info">
+            <h3>{{ stats.pending_loans }}</h3>
+            <p>Pending</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+        <div class="stat-info">
+            <h3>{{ stats.completed_loans }}</h3>
+            <p>Completed</p>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-card">
+    {% if loans %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Loan Number</th>
+                <th>Amount</th>
+                <th>Duration</th>
+                <th>Monthly Payment</th>
+                <th>Paid</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for loan in loans %}
+            <tr>
+                <td><strong>{{ loan.loan_number }}</strong></td>
+                <td>{{ loan.amount|currency }}</td>
+                <td>{{ loan.duration_months }} months</td>
+                <td>{{ loan.monthly_payment|currency }}</td>
+                <td>{{ loan.amount_paid|currency }}</td>
+                <td><span class="badge badge-{{ loan.status }}">{{ loan.status|title }}</span></td>
+                <td>{{ loan.created_at|datetime('%b %d, %Y') }}</td>
+                <td><a href="{{ url_for('dashboard.loan_detail', loan_id=loan.id) }}" class="btn-primary" style="padding: 6px 12px; font-size: 13px;">View</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="no-data">No loans found. <a href="{{ url_for('dashboard.new_loan') }}">Apply for a loan</a></p>
+    {% endif %}
+</div>
+{% endblock %}

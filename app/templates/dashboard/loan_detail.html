@@ -1,0 +1,58 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block dashboard_title %}Loan Details{% endblock %}
+{% block dashboard_content %}
+<a href="{{ url_for('dashboard.loans') }}" class="btn-secondary" style="margin-bottom: 20px;">
+    <i class="fas fa-arrow-left"></i> Back to Loans
+</a>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-info">
+            <p>Loan Number</p>
+            <h3 style="font-size: 20px;">{{ loan.loan_number }}</h3>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-info">
+            <p>Status</p>
+            <h3><span class="badge badge-{{ loan.status }}">{{ loan.status|title }}</span></h3>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-info">
+            <p>Progress</p>
+            <h3>{{ loan.get_progress_percentage()|round(1) }}%</h3>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-card">
+    <h2>Loan Information</h2>
+    <table style="width: 100%;">
+        <tr><td><strong>Loan Amount:</strong></td><td>{{ loan.amount|currency }}</td></tr>
+        <tr><td><strong>Interest Rate:</strong></td><td>{{ (loan.interest_rate * 100)|round(1) }}% per annum</td></tr>
+        <tr><td><strong>Duration:</strong></td><td>{{ loan.duration_months }} months</td></tr>
+        <tr><td><strong>Monthly Payment:</strong></td><td>{{ loan.monthly_payment|currency }}</td></tr>
+        <tr><td><strong>Total Amount:</strong></td><td>{{ loan.total_amount|currency }}</td></tr>
+        <tr><td><strong>Total Interest:</strong></td><td>{{ loan.total_interest|currency }}</td></tr>
+        <tr><td><strong>Amount Paid:</strong></td><td>{{ loan.amount_paid|currency }}</td></tr>
+        <tr><td><strong>Remaining Balance:</strong></td><td>{{ loan.get_remaining_balance()|currency }}</td></tr>
+    </table>
+</div>
+
+{% if loan.collateral_type %}
+<div class="dashboard-card">
+    <h2>Collateral Information</h2>
+    <p><strong>Type:</strong> {{ loan.collateral_type }}</p>
+    <p><strong>Amount:</strong> {{ loan.collateral_amount }}</p>
+</div>
+{% endif %}
+
+<div class="dashboard-card">
+    <h2>Timeline</h2>
+    <p><strong>Applied:</strong> {{ loan.application_date|datetime('%B %d, %Y at %H:%M') }}</p>
+    {% if loan.approval_date %}<p><strong>Approved:</strong> {{ loan.approval_date|datetime('%B %d, %Y at %H:%M') }}</p>{% endif %}
+    {% if loan.disbursement_date %}<p><strong>Disbursed:</strong> {{ loan.disbursement_date|datetime('%B %d, %Y at %H:%M') }}</p>{% endif %}
+    {% if loan.due_date %}<p><strong>Due Date:</strong> {{ loan.due_date|datetime('%B %d, %Y') }}</p>{% endif %}
+</div>
+{% endblock %}

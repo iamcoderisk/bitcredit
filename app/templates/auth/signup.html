@@ -1,0 +1,391 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - BitCredit Africa{% endblock %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - BitCredit Africa | Crypto Loan Platform</title>
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <span class="check-icon">✓</span>
+                    </div>
+                    <span class="logo-text">bitcredit</span>
+                </a>
+                
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+                    <a href="index.html#about" class="nav-link">About Us</a>
+                    <a href="index.html#faq" class="nav-link">FAQ</a>
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                    <a href="index.html#help" class="nav-link">Help</a>
+                </div>
+
+                <div class="nav-buttons">
+                    <a href="signin.html" class="btn-secondary">Sign In</a>
+                </div>
+
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-content">
+            <button class="mobile-menu-close" id="mobileMenuClose">&times;</button>
+            <div class="mobile-nav-links">
+                <a href="index.html" class="mobile-nav-link">Home</a>
+                <a href="index.html#how-it-works" class="mobile-nav-link">How It Works</a>
+                <a href="index.html#about" class="mobile-nav-link">About Us</a>
+                <a href="index.html#faq" class="mobile-nav-link">FAQ</a>
+                <a href="index.html#contact" class="mobile-nav-link">Contact</a>
+                <a href="index.html#help" class="mobile-nav-link">Help</a>
+                <div class="mobile-menu-buttons">
+                    <a href="signin.html" class="btn-secondary">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Section -->
+    <section class="auth-page-section">
+        <div class="auth-page-container">
+            <!-- Left Side - Form -->
+            <div class="auth-form-side">
+                <div class="auth-form-content">
+                    <div class="auth-header">
+                        <h1>Create Your Account</h1>
+                        <p>Join thousands of users getting crypto loans across Africa</p>
+                    </div>
+
+                    <form class="auth-page-form" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/> id="signUpForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" name="firstName" placeholder="John" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" name="lastName" placeholder="Doe" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" name="email" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" name="phone" placeholder="+234 800 000 0000" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Country <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-globe"></i>
+                                <select name="country" required>
+                                    <option value="">Select your country</option>
+                                    <option value="NG">Nigeria</option>
+                                    <option value="GH">Ghana</option>
+                                    <option value="KE">Kenya</option>
+                                    <option value="ZA">South Africa</option>
+                                    <option value="UG">Uganda</option>
+                                    <option value="TZ">Tanzania</option>
+                                    <option value="RW">Rwanda</option>
+                                    <option value="ET">Ethiopia</option>
+                                    <option value="EG">Egypt</option>
+                                    <option value="MA">Morocco</option>
+                                    <option value="OTHER">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Password <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" name="password" id="password" placeholder="Create a strong password" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength" id="passwordStrength">
+                                <div class="strength-bar"></div>
+                                <span class="strength-text">Password strength</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Confirm Password <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Confirm your password" required>
+                                <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">
+                                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="newsletter">
+                            <label for="newsletter">
+                                Send me updates about BitCredit and crypto lending tips
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-block btn-lg">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+
+                        <div class="form-divider">
+                            <span>or sign up with</span>
+                        </div>
+
+                        <div class="social-auth">
+                            <button type="button" class="social-btn google-btn">
+                                <i class="fab fa-google"></i> Google
+                            </button>
+                            <button type="button" class="social-btn facebook-btn">
+                                <i class="fab fa-facebook"></i> Facebook
+                            </button>
+                        </div>
+
+                        <p class="form-footer">
+                            Already have an account? <a href="signin.html">Sign In</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Side - Info & Benefits -->
+            <div class="auth-info-side">
+                <div class="auth-info-content">
+                    <div class="auth-logo">
+                        <div class="logo-icon-large">
+                            <span class="check-icon">✓</span>
+                        </div>
+                        <h2>bitcredit<span>.africa</span></h2>
+                    </div>
+
+                    <div class="auth-benefits">
+                        <h3>Why Choose BitCredit?</h3>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <div class="benefit-text">
+                                <h4>7% Competitive Rate</h4>
+                                <p>Industry-leading interest rates with transparent pricing</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="benefit-text">
+                                <h4>Instant Approval</h4>
+                                <p>Get approved in minutes and access funds immediately</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="benefit-text">
+                                <h4>Bank-Level Security</h4>
+                                <p>Your crypto assets are protected with multi-signature wallets</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="benefit-text">
+                                <h4>Flexible Payments</h4>
+                                <p>Monthly payment plans designed for your convenience</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="auth-testimonial">
+                        <div class="testimonial-quote">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p>"BitCredit made it incredibly easy to get a loan using my Bitcoin. The process was seamless and the rates are unbeatable!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h5>Chidinma Okafor</h5>
+                                <p>Lagos, Nigeria</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="auth-stats">
+                        <div class="stat-item">
+                            <h4>$50M+</h4>
+                            <p>Loans Processed</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>10K+</h4>
+                            <p>Happy Users</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>15+</h4>
+                            <p>Countries</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="auth-background">
+                    <div class="floating-shape shape-1"></div>
+                    <div class="floating-shape shape-2"></div>
+                    <div class="floating-shape shape-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="auth-footer">
+        <div class="container">
+            <p>&copy; 2024 BitCredit Africa. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Password strength checker
+        const passwordInput = document.getElementById('password');
+        const strengthBar = document.querySelector('.strength-bar');
+        const strengthText = document.querySelector('.strength-text');
+
+        if (passwordInput) {
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                let strength = 0;
+
+                // Check password strength
+                if (password.length >= 8) strength++;
+                if (password.length >= 12) strength++;
+                if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+                if (/\d/.test(password)) strength++;
+                if (/[^a-zA-Z\d]/.test(password)) strength++;
+
+                // Update strength bar
+                const percentage = (strength / 5) * 100;
+                strengthBar.style.width = percentage + '%';
+
+                // Update color and text
+                if (strength <= 2) {
+                    strengthBar.style.background = '#ff4a4a';
+                    strengthText.textContent = 'Weak password';
+                    strengthText.style.color = '#ff4a4a';
+                } else if (strength <= 3) {
+                    strengthBar.style.background = '#ffc107';
+                    strengthText.textContent = 'Medium password';
+                    strengthText.style.color = '#ffc107';
+                } else {
+                    strengthBar.style.background = '#00d98e';
+                    strengthText.textContent = 'Strong password';
+                    strengthText.style.color = '#00d98e';
+                }
+            });
+        }
+
+        // Toggle password visibility
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const btn = field.parentElement.querySelector('.toggle-password i');
+            
+            if (field.type === 'password') {
+                field.type = 'text';
+                btn.classList.remove('fa-eye');
+                btn.classList.add('fa-eye-slash');
+            } else {
+                field.type = 'password';
+                btn.classList.remove('fa-eye-slash');
+                btn.classList.add('fa-eye');
+            }
+        }
+
+        // Form submission
+        document.getElementById('signUpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const password = formData.get('password');
+            const confirmPassword = formData.get('confirmPassword');
+
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            // Validate password strength
+            if (password.length < 8) {
+                alert('Password must be at least 8 characters long!');
+                return;
+            }
+
+            // Show success message
+            const btn = this.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert('Account created successfully! Please check your email to verify your account.');
+                window.location.href = 'signin.html';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
+
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block dashboard_title %}Dashboard Overview{% endblock %}
+
+{% block dashboard_content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-coins"></i></div>
+        <div class="stat-info">
+            <h3>{{ stats.total_loans }}</h3>
+            <p>Total Loans</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+        <div class="stat-info">
+            <h3>{{ stats.active_loans }}</h3>
+            <p>Active Loans</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+        <div class="stat-info">
+            <h3>{{ stats.pending_loans }}</h3>
+            <p>Pending Loans</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+        <div class="stat-info">
+            <h3>{{ stats.completed_loans }}</h3>
+            <p>Completed Loans</p>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-card">
+    <h2>Financial Overview</h2>
+    <div class="stats-grid">
+        <div class="stat-info">
+            <p>Total Borrowed</p>
+            <h3>{{ stats.total_borrowed|currency }}</h3>
+        </div>
+        <div class="stat-info">
+            <p>Total Repaid</p>
+            <h3>{{ stats.total_repaid|currency }}</h3>
+        </div>
+        <div class="stat-info">
+            <p>Outstanding Balance</p>
+            <h3>{{ stats.outstanding|currency }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 style="margin: 0;">Recent Loans</h2>
+        <a href="{{ url_for('dashboard.loans') }}" class="btn-primary">View All</a>
+    </div>
+    {% if loans %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Loan Number</th>
+                <th>Amount</th>
+                <th>Monthly Payment</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for loan in loans %}
+            <tr>
+                <td><strong>{{ loan.loan_number }}</strong></td>
+                <td>{{ loan.amount|currency }}</td>
+                <td>{{ loan.monthly_payment|currency }}</td>
+                <td><span class="badge badge-{{ loan.status }}">{{ loan.status|title }}</span></td>
+                <td>{{ loan.created_at|datetime('%b %d, %Y') }}</td>
+                <td>
+                    <a href="{{ url_for('dashboard.loan_detail', loan_id=loan.id) }}" class="btn-secondary" style="padding: 6px 12px; font-size: 13px;">
+                        <i class="fas fa-eye"></i> View
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="no-data">
+        No loans yet. <a href="{{ url_for('dashboard.new_loan') }}" class="btn-primary">Apply for your first loan</a>
+    </p>
+    {% endif %}
+</div>
+
+{% if transactions %}
+<div class="dashboard-card">
+    <h2>Recent Transactions</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Transaction ID</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td><strong>{{ transaction.transaction_id }}</strong></td>
+                <td>{{ transaction.transaction_type|replace('_', ' ')|title }}</td>
+                <td>{{ transaction.amount|currency }}</td>
+                <td><span class="badge badge-{{ transaction.status }}">{{ transaction.status|title }}</span></td>
+                <td>{{ transaction.created_at|datetime('%b %d, %Y %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}
