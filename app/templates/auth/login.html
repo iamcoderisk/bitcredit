@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In - BitCredit Africa | Crypto Loan Platform</title>
-    <link rel="stylesheet" href="{{ url_for("static", filename="css/app.css") }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
     <nav class="navbar" id="navbar">
         <div class="container">
             <div class="nav-wrapper">
-                <a href="{{ url_for("main.index") }}" class="logo">
+                <a href="{{ url_for('main.index') }}" class="logo">
                     <div class="logo-icon">
                         <span class="check-icon">✓</span>
                     </div>
@@ -20,16 +20,16 @@
                 </a>
                 
                 <div class="nav-links" id="navLinks">
-                    <a href="{{ url_for("main.index") }}" class="nav-link">Home</a>
-                    <a href="{{ url_for("main.index") }}#how-it-works" class="nav-link">How It Works</a>
-                    <a href="{{ url_for("main.index") }}#about" class="nav-link">About Us</a>
-                    <a href="{{ url_for("main.index") }}#faq" class="nav-link">FAQ</a>
-                    <a href="{{ url_for("main.index") }}#contact" class="nav-link">Contact</a>
-                    <a href="{{ url_for("main.index") }}#help" class="nav-link">Help</a>
+                    <a href="{{ url_for('main.index') }}" class="nav-link">Home</a>
+                    <a href="{{ url_for('main.index') }}#how-it-works" class="nav-link">How It Works</a>
+                    <a href="{{ url_for('main.index') }}#about" class="nav-link">About Us</a>
+                    <a href="{{ url_for('main.index') }}#faq" class="nav-link">FAQ</a>
+                    <a href="{{ url_for('main.index') }}#contact" class="nav-link">Contact</a>
+                    <a href="{{ url_for('main.index') }}#help" class="nav-link">Help</a>
                 </div>
 
                 <div class="nav-buttons">
-                    <a href="{{ url_for("auth.register") }}" class="btn-primary">Sign Up</a>
+                    <a href="{{ url_for('auth.register') }}" class="btn-primary">Sign Up</a>
                 </div>
 
                 <button class="mobile-menu-toggle" id="mobileMenuToggle">
@@ -46,14 +46,14 @@
         <div class="mobile-menu-content">
             <button class="mobile-menu-close" id="mobileMenuClose">&times;</button>
             <div class="mobile-nav-links">
-                <a href="{{ url_for("main.index") }}" class="mobile-nav-link">Home</a>
-                <a href="{{ url_for("main.index") }}#how-it-works" class="mobile-nav-link">How It Works</a>
-                <a href="{{ url_for("main.index") }}#about" class="mobile-nav-link">About Us</a>
-                <a href="{{ url_for("main.index") }}#faq" class="mobile-nav-link">FAQ</a>
-                <a href="{{ url_for("main.index") }}#contact" class="mobile-nav-link">Contact</a>
-                <a href="{{ url_for("main.index") }}#help" class="mobile-nav-link">Help</a>
+                <a href="{{ url_for('main.index') }}" class="mobile-nav-link">Home</a>
+                <a href="{{ url_for('main.index') }}#how-it-works" class="mobile-nav-link">How It Works</a>
+                <a href="{{ url_for('main.index') }}#about" class="mobile-nav-link">About Us</a>
+                <a href="{{ url_for('main.index') }}#faq" class="mobile-nav-link">FAQ</a>
+                <a href="{{ url_for('main.index') }}#contact" class="mobile-nav-link">Contact</a>
+                <a href="{{ url_for('main.index') }}#help" class="mobile-nav-link">Help</a>
                 <div class="mobile-menu-buttons">
-                    <a href="{{ url_for("auth.register") }}" class="btn-primary">Sign Up</a>
+                    <a href="{{ url_for('auth.register') }}" class="btn-primary">Sign Up</a>
                 </div>
             </div>
         </div>
@@ -70,7 +70,21 @@
                         <p>Sign in to access your BitCredit account</p>
                     </div>
 
-                    <form class="auth-page-form" id="signInForm">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            <div style="margin-bottom: 20px;">
+                                {% for category, message in messages %}
+                                    <div class="alert alert-{{ category }}" style="padding: 12px; border-radius: 8px; margin-bottom: 10px; {% if category == 'error' %}background: #fee; color: #c33; border: 1px solid #fcc;{% else %}background: #efe; color: #3c3; border: 1px solid #cfc;{% endif %}">
+                                        {{ message }}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endwith %}
+
+                    <form class="auth-page-form" method="POST" action="{{ url_for('auth.login') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        
                         <div class="form-group">
                             <label>Email Address <span class="required">*</span></label>
                             <div class="input-wrapper">
@@ -92,10 +106,10 @@
 
                         <div class="form-options">
                             <div class="form-checkbox">
-                                <input type="checkbox" id="remember">
+                                <input type="checkbox" id="remember" name="remember">
                                 <label for="remember">Remember me</label>
                             </div>
-                            <a href="forgot-password.html" class="forgot-link">Forgot Password?</a>
+                            <a href="{{ url_for('auth.forgot_password') }}" class="forgot-link">Forgot Password?</a>
                         </div>
 
                         <button type="submit" class="btn-primary btn-block btn-lg">
@@ -116,7 +130,7 @@
                         </div>
 
                         <p class="form-footer">
-                            Don't have an account? <a href="{{ url_for("auth.register") }}">Sign Up</a>
+                            Don't have an account? <a href="{{ url_for('auth.register') }}">Sign Up</a>
                         </p>
                     </form>
 
@@ -249,7 +263,7 @@
         </div>
     </footer>
 
-    <script src="{{ url_for("static", filename="js/app.js") }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
     <script>
         // Toggle password visibility
         function togglePassword(fieldId) {
@@ -266,24 +280,6 @@
                 btn.classList.add('fa-eye');
             }
         }
-
-        // Form submission
-        document.getElementById('signInForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            const btn = this.querySelector('button[type="submit"]');
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In...';
-            btn.disabled = true;
-
-            // Simulate API call
-            setTimeout(() => {
-                alert('Welcome back! Redirecting to your dashboard...');
-                // In production, redirect to dashboard
-                // window.location.href = 'dashboard.html';
-                btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
-                btn.disabled = false;
-            }, 2000);
-        });
 
         // Auto-fill email if coming from signup
         const urlParams = new URLSearchParams(window.location.search);

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BitCredit - Crypto Currency Loan System</title>
-    <link rel="stylesheet" href="{{ url_for("static", filename="css/app.css") }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -29,8 +29,8 @@
                 </div>
 
                 <div class="nav-buttons">
-                    <a href="{{ url_for("auth.login") }}" class="btn-secondary">Sign In</a>
-                    <a href="{{ url_for("auth.register") }}" class="btn-primary">Sign Up</a>
+                    <a href="{{ url_for('auth.login') }}" class="btn-secondary">Sign In</a>
+                    <a href="{{ url_for('auth.register') }}" class="btn-primary">Sign Up</a>
                 </div>
 
                 <button class="mobile-menu-toggle" id="mobileMenuToggle">
@@ -54,8 +54,8 @@
                 <a href="#contact" class="mobile-nav-link">Contact</a>
                 <a href="#help" class="mobile-nav-link">Help</a>
                 <div class="mobile-menu-buttons">
-                    <a href="{{ url_for("auth.login") }}" class="btn-secondary">Sign In</a>
-                    <a href="{{ url_for("auth.register") }}" class="btn-primary">Sign Up</a>
+                    <a href="{{ url_for('auth.login') }}" class="btn-secondary">Sign In</a>
+                    <a href="{{ url_for('auth.register') }}" class="btn-primary">Sign Up</a>
                 </div>
             </div>
         </div>
@@ -74,7 +74,7 @@
                         Get instant crypto-backed loans with competitive rates. Secure, fast, and transparent lending powered by blockchain technology. Your digital assets, your financial freedom.
                     </p>
                     <div class="hero-buttons">
-                        <a href="{{ url_for("auth.register") }}" class="btn-primary btn-lg">
+                        <a href="{{ url_for('auth.register') }}" class="btn-primary btn-lg">
                             <i class="fas fa-rocket"></i> Get Started
                         </a>
                         <button class="btn-secondary btn-lg" onclick="document.getElementById('how-it-works').scrollIntoView({behavior: 'smooth'})">
@@ -250,7 +250,7 @@
                     </div>
                     <h3>Get Approved</h3>
                     <p>Receive instant approval and get your loan amount credited to your account.</p>
-                </div>
+                    </div>
                 <div class="step-connector"></div>
                 <div class="step-card">
                     <div class="step-number">4</div>
@@ -317,7 +317,7 @@
                                 <h3 id="totalAmount">$25,932</h3>
                             </div>
                         </div>
-                        <a href="{{ url_for("auth.register") }}" class="btn-primary btn-block">
+                        <a href="{{ url_for('auth.register') }}" class="btn-primary btn-block">
                             Apply Now
                         </a>
                     </div>
@@ -564,7 +564,7 @@
                             <i class="fas fa-envelope"></i>
                             <div>
                                 <h4>Email</h4>
-                                <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="592a2c2929362b2d193b302d3a2b3c3d302d77383f2b303a38">[email&#160;protected]</a></p>
+                                <p>support@bitcredit.africa</p>
                             </div>
                         </div>
                         <div class="contact-item">
@@ -716,4 +716,12 @@
                 <div class="footer-badges">
                     <span class="badge"><i class="fas fa-shield-alt"></i> SSL Secured</span>
                     <span class="badge"><i class="fas fa-lock"></i> Encrypted</span>
-                    <span class="badge"><i class="fas fa-check-circle"></i> Verified</sp
+                    <span class="badge"><i class="fas fa-check-circle"></i> Verified</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

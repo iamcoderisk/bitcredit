@@ -1,18 +1,15 @@
-from flask import render_template
+from flask import render_template, redirect, url_for
 
 def register_error_handlers(app):
-    """Register error handlers"""
     
     @app.errorhandler(404)
-    def not_found_error(error):
+    def not_found(e):
         return render_template('errors/404.html'), 404
     
     @app.errorhandler(500)
-    def internal_error(error):
-        from app import db
-        db.session.rollback()
+    def internal_error(e):
         return render_template('errors/500.html'), 500
     
     @app.errorhandler(403)
-    def forbidden_error(error):
+    def forbidden(e):
         return render_template('errors/403.html'), 403

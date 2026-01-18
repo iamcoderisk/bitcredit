@@ -1,37 +1,57 @@
-from flask import Flask
+from flask import Flask, session
 from flask_sqlalchemy import SQLAlchemy
-from flask_login import LoginManager
-from flask_migrate import Migrate
-from flask_bcrypt import Bcrypt
 from flask_wtf.csrf import CSRFProtect
-from config.config import config
+import os
+from dotenv import load_dotenv
 
+load_dotenv()
 db = SQLAlchemy()
-login_manager = LoginManager()
-migrate = Migrate()
-bcrypt = Bcrypt()
 csrf = CSRFProtect()
 
-def create_app(config_name='production'):
+def create_app(config_name=None):
     app = Flask(__name__)
-    app.config.from_object(config[config_name])
+    
+    # Basic configuration
+    app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-secret-key-change-in-production')
+    app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL')
+    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+    
+    # Session config
+    app.config['SESSION_COOKIE_HTTPONLY'] = True
+    app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+    app.config['PERMANENT_SESSION_LIFETIME'] = 86400
+    
+    # CSRF config
+    app.config['WTF_CSRF_ENABLED'] = True
+    app.config['WTF_CSRF_TIME_LIMIT'] = None
     
     # Initialize extensions
     db.init_app(app)
-    login_manager.init_app(app)
-    migrate.init_app(app, db)
-    bcrypt.init_app(app)
     csrf.init_app(app)
     
-    # Login manager configuration
-    login_manager.login_view = 'auth.login'
-    login_manager.login_message = 'Please log in to access this page.'
-    login_manager.login_message_category = 'info'
-    
-    @login_manager.user_loader
-    def load_user(user_id):
+    # Context processor to inject current_user into all templates
+    @app.context_processor
+    def inject_user():
         from app.models.models import User
-        return User.query.get(int(user_id))
+        user_id = session.get('user_id')
+        current_user = None
+        unread_notifications = 0
+        
+        if user_id:
+            current_user = User.query.get(user_id)
+            # Try to get notification count
+            try:
+                from app.models.models import Notification
+                unread_notifications = Notification.query.filter_by(
+                    user_id=user_id, is_read=False
+                ).count()
+            except:
+                pass
+        
+        return {
+            'current_user': current_user,
+            'unread_notifications': unread_notifications
+        }
     
     # Register blueprints
     from app.controllers.main_controller import main_bp
@@ -41,9 +61,5 @@ def create_app(config_name='production'):
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp, url_prefix='/auth')
     app.register_blueprint(dashboard_bp, url_prefix='/dashboard')
-    
-    # Error handlers
-    from app.controllers.error_handlers import register_error_handlers
-    register_error_handlers(app)
     
     return app
